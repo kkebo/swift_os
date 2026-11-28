@@ -2,7 +2,7 @@ public import Hardware
 
 // FIXME: Use the package access level when swiftlang/swift#90225 is fixed
 // swift-format-ignore: AllPublicDeclarationsHaveDocumentation
-public struct Graphics<Target: RenderTarget & ~Copyable>: ~Copyable {
+public struct Graphics<Target: RenderTarget>: ~Copyable {
     @usableFromInline
     var target: Target
 
@@ -15,8 +15,8 @@ public struct Graphics<Target: RenderTarget & ~Copyable>: ~Copyable {
 
     @inline(always)
     @export(implementation)
-    public init(target: consuming Target) {
-        self.target = target
+    public init(target: borrowing Target) {
+        self.target = copy target
     }
 
     public mutating func drawPoint(x: Int, y: Int, color: Target.Depth) {

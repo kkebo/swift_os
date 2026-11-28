@@ -23,11 +23,11 @@ func enableSerialConsole() {
     #endif
 }
 
-func enableGraphicsConsole(gfx: inout Graphics<GFXRenderTarget>, fgColor: UInt32, bgColor: UInt32) {
+func enableGraphicsConsole(target: GFXRenderTarget, fgColor: UInt32, bgColor: UInt32) {
     unsafe gfxConsole = .init(
-        gfx: &gfx,
-        cols: Int(gfx.width) / fontWidth,
-        rows: Int(gfx.height) / fontHeight - 1,
+        target: target,
+        cols: Int(target.width) / fontWidth,
+        rows: Int(target.height) / fontHeight - 1,
         fgColor: fgColor,
         bgColor: bgColor,
     )

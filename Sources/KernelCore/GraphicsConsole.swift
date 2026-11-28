@@ -7,14 +7,14 @@ private let maxRows = 64
 
 // FIXME: Use the package access level when swiftlang/swift#90225 is fixed
 // swift-format-ignore: AllPublicDeclarationsHaveDocumentation
-public struct GraphicsConsole<Target: RenderTarget & ~Copyable>: ~Copyable, ~Escapable {
+public struct GraphicsConsole<Target: RenderTarget>: ~Copyable {
     public let cols: Int
     public let rows: Int
     public var fgColor: Target.Depth
     public var bgColor: Target.Depth
 
     @export(implementation)
-    private var gfx: MutableRef<Graphics<Target>>
+    private var gfx: Graphics<Target>
     @export(implementation)
     private var buf: [8192 of UInt8]  // maxCols * maxRows
     @export(implementation)
@@ -26,10 +26,9 @@ public struct GraphicsConsole<Target: RenderTarget & ~Copyable>: ~Copyable, ~Esc
 
     @inline(always)
     @export(implementation)
-    @_lifetime(&gfx)
-    public init(gfx: inout Graphics<Target>, cols: Int, rows: Int, fgColor: Target.Depth, bgColor: Target.Depth) {
+    public init(target: borrowing Target, cols: Int, rows: Int, fgColor: Target.Depth, bgColor: Target.Depth) {
         precondition(cols > 0 && rows > 0)
-        self.gfx = .init(&gfx)
+        self.gfx = .init(target: target)
         self.cols = min(cols, maxCols)
         self.rows = min(rows, maxRows)
         self.fgColor = fgColor
@@ -65,7 +64,7 @@ public struct GraphicsConsole<Target: RenderTarget & ~Copyable>: ~Copyable, ~Esc
                 self.buf[self.index(row: lastRow, col: col)] = 0x20
             }
 
-            self.gfx.value.copyRect(
+            self.gfx.copyRect(
                 x0: 0,
                 y0: fontHeight,
                 x1: maxCol &* fontWidth,
@@ -73,7 +72,7 @@ public struct GraphicsConsole<Target: RenderTarget & ~Copyable>: ~Copyable, ~Esc
                 toX: 0,
                 toY: 0,
             )
-            self.gfx.value.fillRect(
+            self.gfx.fillRect(
                 x0: 0,
                 y0: lastRow &* fontHeight,
                 x1: maxCol &* fontWidth,
@@ -84,14 +83,14 @@ public struct GraphicsConsole<Target: RenderTarget & ~Copyable>: ~Copyable, ~Esc
     }
 }
 
-extension GraphicsConsole: Console where Target: ~Copyable {
+extension GraphicsConsole: Console {
     package mutating func write(_ c: UInt8) {
         switch c {
         case 0x0a: self.newLine()
         case 0x0d: self.x = 0
         case _ where self.x < self.cols:
             if c != 0x20 {
-                self.gfx.value.drawChar(c, x: self.x &* fontWidth, y: self.y &* fontHeight, color: self.fgColor)
+                self.gfx.drawChar(c, x: self.x &* fontWidth, y: self.y &* fontHeight, color: self.fgColor)
             }
             self.buf[self.index(row: self.y, col: self.x)] = c
             self.x &+= 1

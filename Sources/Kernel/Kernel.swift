@@ -56,10 +56,10 @@ struct Kernel {
             // let fb = OtherFramebuffer()
             #error("not implemented")
         #endif
-        var gfx = Graphics(target: fb)
         let bg: UInt32 = 0xf4faef
         let fg: UInt32 = 0x3a5324
-        enableGraphicsConsole(gfx: &gfx, fgColor: fg, bgColor: bg)
+        enableGraphicsConsole(target: fb, fgColor: fg, bgColor: bg)
+        var gfx = Graphics(target: fb)
         gfx.fill(color: bg)
 
         #if arch(arm64)
