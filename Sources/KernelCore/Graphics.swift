@@ -115,8 +115,4 @@ package struct Graphics<Target: RenderTarget>: ~Copyable {
             }
         }
     }
-
-    package func synchronize() {
-        self.target.synchronize()
-    }
 }

@@ -78,12 +78,12 @@ struct Kernel {
             #error("Timer is not yet implemented in this architecture.")
         #endif
 
-        gfx.synchronize()
+        fb.synchronize()
 
         repeat {
             gfx.fillRect(x0: 0, y0: gfx.height - fontHeight, x1: gfx.width, y1: gfx.height, color: bg)
             gfx.drawString(timer.counter / timer.freq, x: 0, y: gfx.height - fontHeight, color: fg)
-            gfx.synchronize()
+            fb.synchronize()
 
             halt()
         } while true

@@ -4,10 +4,10 @@ package enum PixelOrder: UInt32, BitwiseCopyable, Sendable {
 }
 
 package protocol Framebuffer: ~Copyable, ~Escapable, RenderTarget {
-    var width: UInt32 { get }
-    var height: UInt32 { get }
     var pixelOrder: PixelOrder { get }
     var baseAddress: UInt { get }
+
+    func synchronize()
 }
 
 extension Framebuffer where Self: ~Copyable & ~Escapable {
