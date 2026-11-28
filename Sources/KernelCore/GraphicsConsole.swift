@@ -1,17 +1,15 @@
-public import Hardware
+package import Hardware
 
 @export(implementation)
 private let maxCols = 128
 @export(implementation)
 private let maxRows = 64
 
-// FIXME: Use the package access level when swiftlang/swift#90225 is fixed
-// swift-format-ignore: AllPublicDeclarationsHaveDocumentation
-public struct GraphicsConsole<Target: RenderTarget>: ~Copyable {
-    public let cols: Int
-    public let rows: Int
-    public var fgColor: Target.Depth
-    public var bgColor: Target.Depth
+package struct GraphicsConsole<Target: RenderTarget>: ~Copyable {
+    package let cols: Int
+    package let rows: Int
+    package var fgColor: Target.Depth
+    package var bgColor: Target.Depth
 
     @export(implementation)
     private var gfx: Graphics<Target>
@@ -26,7 +24,7 @@ public struct GraphicsConsole<Target: RenderTarget>: ~Copyable {
 
     @inline(always)
     @export(implementation)
-    public init(target: borrowing Target, cols: Int, rows: Int, fgColor: Target.Depth, bgColor: Target.Depth) {
+    package init(target: borrowing Target, cols: Int, rows: Int, fgColor: Target.Depth, bgColor: Target.Depth) {
         precondition(cols > 0 && rows > 0)
         self.gfx = .init(target: target)
         self.cols = min(cols, maxCols)

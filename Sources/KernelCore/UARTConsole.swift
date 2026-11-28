@@ -1,13 +1,11 @@
-public import Hardware
+package import Hardware
 
-// FIXME: Use the package access level when swiftlang/swift#90225 is fixed
-// swift-format-ignore: AllPublicDeclarationsHaveDocumentation
-public struct UARTConsole<T: ~Copyable & UART>: ~Copyable {
-    public let uart: T
+package struct UARTConsole<T: ~Copyable & UART>: ~Copyable {
+    package let uart: T
 
     @inline(always)
     @export(implementation)
-    public init(uart: consuming T) {
+    package init(uart: consuming T) {
         self.uart = uart
     }
 }

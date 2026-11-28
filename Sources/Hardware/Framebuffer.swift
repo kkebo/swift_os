@@ -1,13 +1,9 @@
-// FIXME: Use the package access level when swiftlang/swift#90225 is fixed
-// swift-format-ignore: AllPublicDeclarationsHaveDocumentation
-public enum PixelOrder: UInt32, BitwiseCopyable, Sendable {
+package enum PixelOrder: UInt32, BitwiseCopyable, Sendable {
     case bgr = 0
     case rgb
 }
 
-// FIXME: Use the package access level when swiftlang/swift#90225 is fixed
-// swift-format-ignore: AllPublicDeclarationsHaveDocumentation
-public protocol Framebuffer: ~Copyable, ~Escapable, RenderTarget {
+package protocol Framebuffer: ~Copyable, ~Escapable, RenderTarget {
     var width: UInt32 { get }
     var height: UInt32 { get }
     var pixelOrder: PixelOrder { get }

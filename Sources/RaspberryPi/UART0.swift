@@ -1,4 +1,4 @@
-public import Hardware
+private import Hardware
 public import _Volatile
 
 #if !RASPI4
@@ -38,10 +38,8 @@ private func receiveFIFOEmpty() -> Bool {
     uartFR.load() & 1 << 4 > 0
 }
 
-// FIXME: Use the package access level when swiftlang/swift#90225 is fixed
-// swift-format-ignore: AllPublicDeclarationsHaveDocumentation
-public struct UART0: ~Copyable {
-    public init() {
+package struct UART0: ~Copyable {
+    package init() {
         // disable UART0
         uartCR.store(0)
 
@@ -92,7 +90,7 @@ extension UART0: UART {
     /// Writes a character to UART.
     @inline(always)
     @export(implementation)
-    public func putchar(_ c: UInt8) {
+    package func putchar(_ c: UInt8) {
         while transmitFIFOFull() {}
         uartDR.store(UInt32(c))
     }
@@ -100,7 +98,7 @@ extension UART0: UART {
     /// Reads a character from UART.
     @inline(always)
     @export(implementation)
-    public func getchar() -> UInt8 {
+    package func getchar() -> UInt8 {
         while receiveFIFOEmpty() {}
         return UInt8(uartDR.load())
     }

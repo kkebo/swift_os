@@ -1,36 +1,34 @@
-public import Hardware
+package import Hardware
 
-// FIXME: Use the package access level when swiftlang/swift#90225 is fixed
-// swift-format-ignore: AllPublicDeclarationsHaveDocumentation
-public struct Graphics<Target: RenderTarget>: ~Copyable {
+package struct Graphics<Target: RenderTarget>: ~Copyable {
     @usableFromInline
     var target: Target
 
     @_transparent
     @export(implementation)
-    public var width: Int { Int(self.target.width) }
+    package var width: Int { Int(self.target.width) }
     @_transparent
     @export(implementation)
-    public var height: Int { Int(self.target.height) }
+    package var height: Int { Int(self.target.height) }
 
     @inline(always)
     @export(implementation)
-    public init(target: borrowing Target) {
+    package init(target: borrowing Target) {
         self.target = copy target
     }
 
-    public mutating func drawPoint(x: Int, y: Int, color: Target.Depth) {
+    package mutating func drawPoint(x: Int, y: Int, color: Target.Depth) {
         // TODO: check bounds
         unsafe self.target[uncheckedX: x, y: y] = color
     }
 
     @inline(always)
     @export(implementation)
-    public mutating func fill(color: Target.Depth) {
+    package mutating func fill(color: Target.Depth) {
         self.fillRect(x0: 0, y0: 0, x1: self.width &- 1, y1: self.height &- 1, color: color)
     }
 
-    public mutating func fillRect(x0: Int, y0: Int, x1: Int, y1: Int, color: Target.Depth) {
+    package mutating func fillRect(x0: Int, y0: Int, x1: Int, y1: Int, color: Target.Depth) {
         // TODO: check bounds
         for y in y0...y1 {
             for x in x0...x1 {
@@ -39,7 +37,7 @@ public struct Graphics<Target: RenderTarget>: ~Copyable {
         }
     }
 
-    public mutating func drawChar(_ c: UInt8, x: Int, y: Int, color: Target.Depth) {
+    package mutating func drawChar(_ c: UInt8, x: Int, y: Int, color: Target.Depth) {
         // TODO: check bounds
         guard c < font.count else { return }
         let glyph = font[Int(c)]
@@ -50,7 +48,7 @@ public struct Graphics<Target: RenderTarget>: ~Copyable {
         }
     }
 
-    public mutating func drawString(_ s: StaticString, x: Int, y: Int, color: Target.Depth) {
+    package mutating func drawString(_ s: StaticString, x: Int, y: Int, color: Target.Depth) {
         s.withUTF8Buffer { buf in
             var x = x
             var y = y
@@ -68,7 +66,7 @@ public struct Graphics<Target: RenderTarget>: ~Copyable {
         }
     }
 
-    public mutating func drawString<T>(_ value: T, x: Int, y: Int, color: Target.Depth)
+    package mutating func drawString<T>(_ value: T, x: Int, y: Int, color: Target.Depth)
     where
         T: BinaryInteger & FixedWidthInteger
     {
@@ -77,7 +75,7 @@ public struct Graphics<Target: RenderTarget>: ~Copyable {
         }
     }
 
-    public mutating func copyRect(
+    package mutating func copyRect(
         x0: Int,
         y0: Int,
         x1: Int,
@@ -118,7 +116,7 @@ public struct Graphics<Target: RenderTarget>: ~Copyable {
         }
     }
 
-    public func synchronize() {
+    package func synchronize() {
         self.target.synchronize()
     }
 }

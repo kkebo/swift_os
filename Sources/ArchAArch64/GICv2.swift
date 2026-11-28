@@ -1,15 +1,13 @@
 private import Hardware
-public import _Volatile
+private import _Volatile
 
-// FIXME: Use the package access level when swiftlang/swift#90225 is fixed
-// swift-format-ignore: AllPublicDeclarationsHaveDocumentation
-public struct GICv2: ~Copyable, Sendable {
+package struct GICv2: ~Copyable, Sendable {
     @export(implementation)
     private let distributorBase: UInt
     @export(implementation)
     private let cpuInterfaceBase: UInt
 
-    public init(distributorBase: UInt, cpuInterfaceBase: UInt) {
+    package init(distributorBase: UInt, cpuInterfaceBase: UInt) {
         self.distributorBase = distributorBase
         self.cpuInterfaceBase = cpuInterfaceBase
 
@@ -72,7 +70,7 @@ public struct GICv2: ~Copyable, Sendable {
         unsafe VolatileMappedRegister(unsafeBitPattern: self.cpuInterfaceBase + 0x010)
     }
 
-    public func setPriority(_ priority: UInt8 = 0x80, for intID: UInt) {
+    package func setPriority(_ priority: UInt8 = 0x80, for intID: UInt) {
         let reg = self.gicdIPRIORITYR(intID)
         let i = intID % 4
         let shiftWidth = i * 8
@@ -84,15 +82,15 @@ public struct GICv2: ~Copyable, Sendable {
 
     @_transparent
     @export(implementation)
-    public func enable(_ intID: UInt) {
+    package func enable(_ intID: UInt) {
         self.gicdISENABLER(intID).store(1 << (intID % 32))
     }
 
     @_transparent
     @export(implementation)
-    public func readIAR() -> UInt32 { self.giccIAR.load() }
+    package func readIAR() -> UInt32 { self.giccIAR.load() }
 
     @_transparent
     @export(implementation)
-    public func writeEOIR(_ value: UInt32) { self.giccEOIR.store(value) }
+    package func writeEOIR(_ value: UInt32) { self.giccEOIR.store(value) }
 }
