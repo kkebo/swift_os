@@ -40,7 +40,7 @@ I'm currently focusing on supporting AArch64 and Raspberry Pi 4, but I plan to s
 ## Building
 
 ```shell
-swift build --triple aarch64-none-none-elf --toolset toolset.json --build-system native
+swift build --triple aarch64-none-none-elf --toolset toolset.json
 ```
 
 `.build/debug/Kernel` is the kernel binary.
@@ -48,7 +48,7 @@ swift build --triple aarch64-none-none-elf --toolset toolset.json --build-system
 ## Running on QEMU
 
 ```shell
-swift run --triple aarch64-none-none-elf --toolset toolset.json --build-system native
+swift run --triple aarch64-none-none-elf --toolset toolset.json
 ```
 
 ## Running on Raspberry Pi 4
@@ -56,14 +56,14 @@ swift run --triple aarch64-none-none-elf --toolset toolset.json --build-system n
 Debug build (recommended for development):
 
 ```shell
-swift build --triple aarch64-none-none-elf --toolset toolset.json --build-system native
+swift build --triple aarch64-none-none-elf --toolset toolset.json
 llvm-objcopy .build/debug/Kernel -O binary .build/kernel8.img
 ```
 
 Release build (recommended for deployment):
 
 ```shell
-swift build -c release --triple aarch64-none-none-elf --toolset toolset.json --build-system native
+swift build -c release --triple aarch64-none-none-elf --toolset toolset.json
 llvm-objcopy .build/release/Kernel -O binary .build/kernel8.img
 ```
 
