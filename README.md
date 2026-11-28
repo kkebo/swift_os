@@ -20,9 +20,8 @@ I'm currently focusing on supporting AArch64 and Raspberry Pi 4, but I plan to s
   - `ArchX8664` - (planned) x86_64 CPU support (IDT, paging, interrupts).
 - Platform support
   - `RaspberryPi` — Raspberry Pi platform implementation (UART, mailbox, framebuffer, interrupt controller).
-- `KernLibc` — Minimal libc for kernel space.
-- `EmbeddedPlatform` — The Embedded Swift Platform Abstraction Layer implementation.
-- `AppLibc` — Minimal libc for user space.
+- `LibcHeader` - Header files for minimal libc functions in `EmbeddedSwiftSupport`.
+- `EmbeddedSwiftSupport` — The Embedded Swift Platform Abstraction Layer implementation and minimal libc functions.
 - `AsmSupport` — Assembly helper functions.
 - `LinkerSupport` — Swift bindings for linker-defined symbols.
 
