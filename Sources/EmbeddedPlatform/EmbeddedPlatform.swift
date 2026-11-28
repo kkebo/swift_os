@@ -1,11 +1,15 @@
+private import SwiftPlatform
+
 @_extern(c, "__kernel_putchar")
 private func putchar(_ c: UInt8)
 
+// swift-format-ignore: AlwaysUseLowerCamelCase, NoLeadingUnderscores
 /// Writes a sequence of UTF-8 code points to standard output.
-@c(_swift_writeToStandardOutput)
+@c
+@implementation
 @export(interface)
 @discardableResult
-public func writeToStdout(_ ptr: UnsafePointer<UInt8>?, _ count: Int) -> Int {
+public func _swift_writeToStandardOutput(_ ptr: UnsafePointer<UInt8>?, _ count: Int) -> Int {
     guard let ptr = unsafe ptr else { return 0 }
     var i = 0
     while i < count {
@@ -15,15 +19,19 @@ public func writeToStdout(_ ptr: UnsafePointer<UInt8>?, _ count: Int) -> Int {
     return count
 }
 
+// swift-format-ignore: AlwaysUseLowerCamelCase, NoLeadingUnderscores
 /// Acquires the standard output stream lock.
-@c(_swift_lockStandardOutput)
+@c
+@implementation
 @export(interface)
-public func lockStdout() {}
+public func _swift_lockStandardOutput() {}
 
+// swift-format-ignore: AlwaysUseLowerCamelCase, NoLeadingUnderscores
 /// Releases one level of ownership of the standard output stream lock.
-@c(_swift_unlockStandardOutput)
+@c
+@implementation
 @export(interface)
-public func unlockStdout() {}
+public func _swift_unlockStandardOutput() {}
 
 private func withASCIIBytes<T>(from value: T, _ consumer: (UInt8) -> Void)
 where
@@ -49,10 +57,12 @@ where
     }
 }
 
+// swift-format-ignore: AlwaysUseLowerCamelCase, NoLeadingUnderscores
 /// Reports a fatal error at a given file/line.
-@c(_swift_reportErrorAt)
+@c
+@implementation
 @export(interface)
-public func reportErrorAt(
+public func _swift_reportErrorAt(
     _ message: UnsafePointer<UInt8>?,
     _ messageCount: Int,
     _ fileName: UnsafePointer<UInt8>?,
@@ -68,18 +78,18 @@ public func reportErrorAt(
         }
 
     if let fileName = unsafe fileName, fileNameCount > 0 {
-        unsafe writeToStdout(fileName, fileNameCount)
+        unsafe _swift_writeToStandardOutput(fileName, fileNameCount)
         putchar(UInt8(ascii: ":"))
         withASCIIBytes(from: UInt(line), putchar)
         putchar(UInt8(ascii: ":"))
         putchar(UInt8(ascii: " "))
     }
 
-    prefix.withUTF8Buffer { _ = unsafe writeToStdout($0.baseAddress, $0.count) }
+    prefix.withUTF8Buffer { _ = unsafe _swift_writeToStandardOutput($0) }
     if let message = unsafe message, messageCount > 0 {
         putchar(UInt8(ascii: ":"))
         putchar(UInt8(ascii: " "))
-        unsafe writeToStdout(message, messageCount)
+        unsafe _swift_writeToStandardOutput(message, messageCount)
     }
     putchar(UInt8(ascii: "\n"))
 }
