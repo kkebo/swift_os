@@ -110,6 +110,5 @@ let package = Package(
         .target(name: "LinkerSupport"),
         .target(name: "Boot"),
         .target(name: "AsmSupport"),
-        .target(name: "AppLibc", dependencies: [.target(name: "LibcHeader")]),
     ],
 )
