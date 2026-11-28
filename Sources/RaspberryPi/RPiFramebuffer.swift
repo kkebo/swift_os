@@ -2,7 +2,7 @@ private import AsmSupport
 package import Hardware
 
 @safe
-package struct RPiFramebuffer<Depth: VolatileMappable>: ~Copyable, Framebuffer {
+package struct RPiFramebuffer<Depth: VolatileMappable>: Framebuffer {
     /// Actual physical width.
     package let width: UInt32
     /// Actual physical height.
