@@ -1,11 +1,15 @@
+private import LibcHeader
+
 /// <https://pubs.opengroup.org/onlinepubs/9799919799/functions/memset.html>.
 @c
+@implementation
 @export(interface)
 public func memset(
-    _ dst: UnsafeMutableRawPointer,
+    _ dst: UnsafeMutableRawPointer?,
     _ val: CInt,
     _ len: Int,
-) -> UnsafeMutableRawPointer {
+) -> UnsafeMutableRawPointer? {
+    guard let dst = unsafe dst else { return nil }
     // TODO: copy word-by-word if possible
     var i = 0
     while i < len {

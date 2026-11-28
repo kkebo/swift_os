@@ -93,7 +93,8 @@ let package = Package(
                 .enableExperimentalFeature("Volatile"),
             ],
         ),
-        .target(name: "KernLibc"),
+        .target(name: "LibcHeader"),
+        .target(name: "KernLibc", dependencies: [.target(name: "LibcHeader")]),
         .target(name: "EmbeddedPlatform"),
         .target(
             name: "RaspberryPi",
@@ -111,6 +112,6 @@ let package = Package(
         .target(name: "LinkerSupport"),
         .target(name: "Boot"),
         .target(name: "AsmSupport"),
-        .target(name: "AppLibc"),
+        .target(name: "AppLibc", dependencies: [.target(name: "LibcHeader")]),
     ],
 )

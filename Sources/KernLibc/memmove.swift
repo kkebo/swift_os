@@ -1,11 +1,15 @@
+private import LibcHeader
+
 /// <https://pubs.opengroup.org/onlinepubs/9799919799/functions/memmove.html>.
 @c
+@implementation
 @export(interface)
 public func memmove(
-    _ dst: UnsafeMutableRawPointer,
-    _ src: UnsafeRawPointer,
+    _ dst: UnsafeMutableRawPointer?,
+    _ src: UnsafeRawPointer?,
     _ n: Int,
-) -> UnsafeMutableRawPointer {
+) -> UnsafeMutableRawPointer? {
+    guard let dst = unsafe dst, let src = unsafe src else { return nil }
     if unsafe dst < src {
         // TODO: copy word-by-word if possible
         var i = 0
