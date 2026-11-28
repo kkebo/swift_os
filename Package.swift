@@ -1,30 +1,27 @@
-// swift-tools-version: 6.3
+// swift-tools-version: 6.5
 
 import PackageDescription
 
-let swiftSettings: [SwiftSetting] = [
-    .enableExperimentalFeature("Lifetimes"),
-    .enableExperimentalFeature("Extern"),
-    .enableUpcomingFeature("ExistentialAny"),
-    .enableUpcomingFeature("InternalImportsByDefault"),
-    .enableUpcomingFeature("MemberImportVisibility"),
-    .enableUpcomingFeature("InferIsolatedConformances"),
-    .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
-    .enableUpcomingFeature("ImmutableWeakCaptures"),
-    .strictMemorySafety(),
-    .treatAllWarnings(as: .error),
-    .treatWarning("HeapAllocation", as: .error),
-]
-let earlySwiftSettings = swiftSettings + [.unsafeFlags(["-Xcc", "-mno-unaligned-access"])]
-
-let cSettings: [CSetting] = [
-    .enableWarning("all"),
-    .enableWarning("extra"),
-    .treatAllWarnings(as: .error),
-]
-
 let package = Package(
     name: "swift_os",
+    defaultSwiftSettings: [
+        .enableExperimentalFeature("Lifetimes"),
+        .enableExperimentalFeature("Extern"),
+        .enableUpcomingFeature("ExistentialAny"),
+        .enableUpcomingFeature("InternalImportsByDefault"),
+        .enableUpcomingFeature("MemberImportVisibility"),
+        .enableUpcomingFeature("InferIsolatedConformances"),
+        .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+        .enableUpcomingFeature("ImmutableWeakCaptures"),
+        .strictMemorySafety(),
+        .treatAllWarnings(as: .error),
+        .treatWarning("HeapAllocation", as: .error),
+    ],
+    defaultCSettings: [
+        .enableWarning("all"),
+        .enableWarning("extra"),
+        .treatAllWarnings(as: .error),
+    ],
     products: [
         .executable(name: "Kernel", targets: ["Kernel"])
     ],
@@ -50,21 +47,22 @@ let package = Package(
                 .target(name: "ArchAArch64"),
                 .target(name: "RaspberryPi", condition: .when(traits: ["RASPI"])),
             ],
-            swiftSettings: swiftSettings,
         ),
         .target(
             name: "EarlyKernelCore",
             dependencies: [
                 .target(name: "LinkerSupport")
             ],
-            swiftSettings: earlySwiftSettings,
+            swiftSettings: [
+                .defaults,
+                .unsafeFlags(["-Xcc", "-mno-unaligned-access"]),
+            ],
         ),
         .target(
             name: "KernelCore",
             dependencies: [
                 .target(name: "Hardware")
             ],
-            swiftSettings: swiftSettings,
         ),
         .target(
             name: "ArchAArch64",
@@ -72,8 +70,9 @@ let package = Package(
                 .target(name: "AsmSupport"),
                 .target(name: "Hardware"),
             ],
-            swiftSettings: swiftSettings + [
-                .enableExperimentalFeature("Volatile")
+            swiftSettings: [
+                .defaults,
+                .enableExperimentalFeature("Volatile"),
             ],
         ),
         .target(
@@ -82,16 +81,20 @@ let package = Package(
                 .target(name: "AsmSupport"),
                 .target(name: "LinkerSupport"),
             ],
-            swiftSettings: earlySwiftSettings,
+            swiftSettings: [
+                .defaults,
+                .unsafeFlags(["-Xcc", "-mno-unaligned-access"]),
+            ],
         ),
         .target(
             name: "Hardware",
-            swiftSettings: swiftSettings + [
-                .enableExperimentalFeature("Volatile")
+            swiftSettings: [
+                .defaults,
+                .enableExperimentalFeature("Volatile"),
             ],
         ),
-        .target(name: "KernLibc", swiftSettings: swiftSettings),
-        .target(name: "EmbeddedPlatform", swiftSettings: swiftSettings),
+        .target(name: "KernLibc"),
+        .target(name: "EmbeddedPlatform"),
         .target(
             name: "RaspberryPi",
             dependencies: [
@@ -100,13 +103,14 @@ let package = Package(
                 .target(name: "LinkerSupport"),
                 .target(name: "ArchAArch64"),
             ],
-            swiftSettings: swiftSettings + [
-                .enableExperimentalFeature("Volatile")
+            swiftSettings: [
+                .defaults,
+                .enableExperimentalFeature("Volatile"),
             ],
         ),
-        .target(name: "LinkerSupport", cSettings: cSettings),
-        .target(name: "Boot", cSettings: cSettings),
-        .target(name: "AsmSupport", cSettings: cSettings),
-        .target(name: "AppLibc", swiftSettings: swiftSettings),
+        .target(name: "LinkerSupport"),
+        .target(name: "Boot"),
+        .target(name: "AsmSupport"),
+        .target(name: "AppLibc"),
     ],
 )
