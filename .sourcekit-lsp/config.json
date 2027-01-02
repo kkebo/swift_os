@@ -1,7 +1,6 @@
 {
     "swiftPM": {
         "triple": "aarch64-none-none-elf",
-        "toolsets": ["toolset.json"],
-        "buildSystem": "native"
+        "toolsets": ["toolset.json"]
     }
 }
